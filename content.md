@@ -161,14 +161,14 @@ module load uv
 uvx yafw create-project \
   ../Assets/Parameters/output_par_2_1.star \
   ../Assets/ParticleStacks/particle_stack_0.mrc \
-  TEST \
+  CAND \
   1.06
 ```
 
 **Create binned stack:**
 
 ```bash
-cd TEST
+cd CAND
 uvx yafw create-binned-stack 4
 ```
 
@@ -178,7 +178,7 @@ uvx yafw create-binned-stack 4
 uvx yafw create-job \
   --nrounds 50 \
   --focus-mask "216.7 259.4 347 80" \
-  TESTB4.mrc
+  CANDB4.mrc
 ```
 
 
@@ -188,7 +188,7 @@ uvx yafw create-job \
 
 ```bash
 module load frealign
-cd /scratch/$USER/2DTM_drug_vs_control/frealign/TEST/job0001
+cd /scratch/$USER/2DTM_drug_vs_control/frealign/CAND/job0001
 frealign_run_refine
 ```
 
