@@ -1,4 +1,4 @@
-# EMBO 2026 cryoEM Workshop — 2DTM Practical Cpurse
+# EMBO 2026 cryoEM Workshop — 2DTM Practical Course — Cheatsheet
 ---
 
 ## Section 1: Import movies, preprocessing, and 2DTM
@@ -151,13 +151,17 @@ convert_binary_to_star
 
 **Create frealign project:**
 
-I a new terminal
+In a new terminal
 
 ```bash
 cd /scratch/$USER/2DTM_drug_vs_control/Assets/Parameters
 mkdir frealign
 cd frealign
 module load uv
+module load IMOD/4.11.0
+```
+
+```bash
 uvx yafw create-project \
   ../Assets/Parameters/output_par_2_1.star \
   ../Assets/ParticleStacks/particle_stack_0.mrc \
@@ -169,6 +173,9 @@ uvx yafw create-project \
 
 ```bash
 cd CAND
+```
+
+```bash
 uvx yafw create-binned-stack 4
 ```
 
@@ -189,6 +196,9 @@ uvx yafw create-job \
 ```bash
 module load frealign
 cd /scratch/$USER/2DTM_drug_vs_control/frealign/CAND/job0001
+```
+
+```bash
 frealign_run_refine
 ```
 
@@ -200,9 +210,31 @@ tail -f frealign.log
 
 ### 2.4 Analyze class occupancies
 
+```bash
+uvx yafw class-occupancy --iteration 8 --groups "14715"
+```
+
 
 ### 2.5 Create unbinned reconstructions
 
+```bash
+mkdir unbinned
+```
+
+```bash
+cp CAND_51_r*.par unbinned/
+cp mparameters unbinned
+```
+
+```bash
+cd unbinned
+```
+
+- Edit mparameters
+
+```bash
+frealign_calc_reconstruction 51
+```
 
 
 ### 2.5 Calculate local resolution with RESOLVE
