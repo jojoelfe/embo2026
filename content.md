@@ -25,13 +25,13 @@ cisTEM
 
 **Import settings:**
 
-- Movie files/paths: `/home/data/part-07-2d-template-matching/movies`
+- Movie files/paths: `/home/data/part07-2d-template-matching/movies`
 - Voltage: `300` kV
 - Spherical aberration: `2.7` mm
 - Pixel size: `0.53` Å
 - Exposure per frame: `0.8` e/Å²
 - ✓ Apply gain reference
-- Desired pixel size: `2.0` Å
+- Pixel size: `2.0` Å
 
 **Execute:**
 
