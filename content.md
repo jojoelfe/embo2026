@@ -154,7 +154,7 @@ convert_binary_to_star
 In a new terminal
 
 ```bash
-cd /scratch/$USER/2DTM_drug_vs_control/Assets/Parameters
+cd /scratch/$USER/2DTM_drug_vs_control/
 mkdir frealign
 cd frealign
 module load uv
