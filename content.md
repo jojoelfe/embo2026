@@ -247,10 +247,10 @@ uvx --with git+https://github.com/DavidKart/RESOLVE.git \
   --mode single \
   --config Refined-Maps \
   --apix 2.0 \
-  --outputDir test \
   --fast \
-  --input1 2DTM_drug_vs_control/frealign/CAND/job0002/unbin/scratch/CAND_51_r1_map1.mrc \
-  --input2 2DTM_drug_vs_control/frealign/CAND/job0002/unbin/scratch/CAND_51_r1_map2.mrc
+  --outputDir resolve \
+  --gpu_enabled \
+  --input1 CAND_51_r1_map1.mrc  --input2 CAND_51_r1_map2.mrc
 ```
 
 
