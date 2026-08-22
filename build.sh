@@ -17,6 +17,9 @@ if [ ! -f "$INPUT_FILE" ]; then
   exit 1
 fi
 
+# Extract the first line and remove the leading '# ' to use as title
+TITLE=$(head -n 1 "$INPUT_FILE" | sed 's/^# *//')
+
 # Convert markdown to HTML using pandoc
 pandoc "$INPUT_FILE" \
   --from markdown \
@@ -24,9 +27,7 @@ pandoc "$INPUT_FILE" \
   --standalone \
   --css="$CSS_FILE" \
   --include-after-body=<(echo "<script src='${JS_FILE}'></script>") \
-  --metadata title="EMBL 2026 cisTEM Workshop" \
-  --toc \
-  --toc-depth=3 \
+  --metadata title="$TITLE" \
   -o "$OUTPUT_FILE"
 
 echo "✓ Successfully generated ${OUTPUT_FILE}"

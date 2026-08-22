@@ -1,4 +1,4 @@
-# EMBO 2026 cryoEM Workshop — 2DTM Practical Course — Cheatsheet
+# EMBO 2026 2DTM Practical Course — Cheatsheet
 ---
 
 ## Section 1: Import movies, preprocessing, and 2DTM
